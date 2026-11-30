@@ -1570,6 +1570,10 @@ function flowChoiceButton(choice){
  button.textContent=choice.label.replace(' · ','\n');
  return button;
 }
+function pushTalkEvent(button){
+ window.dataLayer=window.dataLayer||[];
+ window.dataLayer.push({event:'click_talk',button_text:button.textContent.trim(),button_class:button.className,screen:id,place:'gyeotae-app'});
+}
 function renderHomeFlow(model){
  const screen=flowElement('div','','app-flow gy-screen gy-home');
  const body=flowElement('div','','gy-body');
@@ -1578,6 +1582,7 @@ function renderHomeFlow(model){
  const talk=flowElement('button','눌러서 말하기','gy-choice gy-talk');
  talk.type='button';
  talk.onclick=()=>{
+  pushTalkEvent(talk);
   unlockGuidanceAudio();
   go('N-E1-choices');
  };
@@ -1652,7 +1657,7 @@ function renderFlow(){
   fallback.append(form);
   const talk=flowElement('button','눌러서 말하기','gy-choice gy-talk');
   talk.type='button';
-  talk.onclick=()=>{unlockGuidanceAudio();speakQuestion()};
+  talk.onclick=()=>{pushTalkEvent(talk);unlockGuidanceAudio();speakQuestion()};
   body.append(fallback,talk);
  }else{
   fallback.append(repeat);if(form)fallback.append(form);
